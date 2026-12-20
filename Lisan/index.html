@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111317">
+  <title>Lisan ልሳን</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-en">Lisan</span>
+      <span class="brand-am" lang="am">ልሳን</span>
+    </div>
+    <div class="camera-status" id="cameraStatusText">Camera off</div>
+  </header>
+
+  <main class="grid">
+    <section class="col">
+      <div class="panel">
+        <div class="video-well" id="videoWell">
+          <video id="cameraVideo" playsinline muted autoplay></video>
+          <canvas id="overlayCanvas"></canvas>
+          <div class="video-cover" id="videoCover">
+            <p id="cameraMessage">Camera off</p>
+          </div>
+          <div class="hold-bar-track" aria-hidden="true">
+            <div class="hold-bar-fill" id="holdBarFill"></div>
+          </div>
+        </div>
+
+        <div class="row controls">
+          <button type="button" id="toggleCameraBtn" class="btn btn-teal">Start Camera</button>
+          <button type="button" id="switchCameraBtn" class="btn" hidden>Switch Camera</button>
+          <select id="cameraSelect" class="select" aria-label="Camera" hidden></select>
+          <button type="button" id="mirrorBtn" class="btn active" aria-pressed="true">Mirror</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Detected Sign</span>
+          <div class="row-tight">
+            <button type="button" id="autoSpeakBtn" class="btn btn-sm active" aria-pressed="true">Auto-Speak</button>
+            <button type="button" id="speakWordBtn" class="btn btn-sm" disabled>Speak</button>
+          </div>
+        </div>
+
+        <div class="readout">
+          <div class="readout-en muted" id="detectedEnglish">No sign</div>
+          <div class="readout-am" id="detectedAmharic" lang="am"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Sentence</span>
+          <label class="checkbox-label">
+            <input type="checkbox" id="autoAddCheckbox" checked>
+            <span>Auto-Add</span>
+          </label>
+        </div>
+
+        <div class="sentence-well" id="sentenceWell">
+          <span class="muted-text">Empty</span>
+        </div>
+
+        <div class="row controls">
+          <button type="button" id="speakSentenceBtn" class="btn btn-teal" disabled>Speak</button>
+          <button type="button" id="undoBtn" class="btn" disabled>Undo</button>
+          <button type="button" id="clearSentenceBtn" class="btn" disabled>Clear</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Custom Signs</span>
+          <span class="muted-text mono" id="recordStatus">0 / 30</span>
+        </div>
+
+        <div class="row inputs-row">
+          <input type="text" id="englishInput" class="input" placeholder="English word" autocomplete="off">
+          <input type="text" id="amharicInput" class="input" lang="am" placeholder="Amharic (optional)" autocomplete="off">
+        </div>
+
+        <div class="row controls">
+          <button type="button" id="recordBtn" class="btn btn-amber">Record</button>
+          <button type="button" id="saveSignBtn" class="btn btn-teal" disabled>Save</button>
+          <button type="button" id="exportBtn" class="btn" disabled>Export</button>
+          <button type="button" id="importBtn" class="btn">Import</button>
+          <input type="file" id="importInput" accept=".json,application/json" hidden>
+        </div>
+
+        <div class="custom-list" id="customSignsList"></div>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="panel-head table-head">
+          <span class="panel-title">Starter Signs</span>
+          <span class="muted-text mono">10 signs</span>
+        </div>
+        <table class="sign-table">
+          <thead>
+            <tr>
+              <th>Sign</th>
+              <th>Amharic</th>
+              <th>How to form</th>
+              <th class="col-act">Audio</th>
+            </tr>
+          </thead>
+          <tbody id="starterTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="notice" id="noticeBar" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
